@@ -3,14 +3,13 @@ import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { GitHubProvider } from './hooks/useGitHub'
 import { Navbar, BackToTop } from './components/Navbar/Navbar'
 import { Hero } from './components/Hero/Hero'
-import { Rows } from './components/Rows/Rows'
+import { Skills } from './components/Skills/Skills'
 import { About } from './components/About/About'
 import { Experience } from './components/Experience/Experience'
-import { Journey } from './components/Journey/Journey'
-import { Lab } from './components/Lab/Lab'
 import { Projects } from './components/Projects/Projects'
 import { GitHubSection } from './components/GitHub/GitHubSection'
 import { Education } from './components/Education/Education'
+import { Certifications } from './components/Certifications/Certifications'
 import { Contact } from './components/Contact/Contact'
 import { Footer } from './components/Footer/Footer'
 import { ChatWidget } from './components/Chat/ChatWidget'
@@ -21,9 +20,9 @@ const AdminApp = lazy(() => import('./components/Admin/AdminApp'))
 function Loader() {
   return (
     <div role="status" aria-label="Loading portfolio" className="fixed inset-0 z-[200] grid place-items-center bg-void">
-      <div className="text-center font-mono">
-        <p className="text-2xl text-matrix cursor-blink">initializing rohith.dev</p>
-        <div className="mx-auto mt-5 h-0.5 w-48 overflow-hidden rounded bg-matrix/15"><div className="h-full w-full origin-left animate-[load_1.1s_ease-in-out_forwards] bg-matrix" /></div>
+      <div className="text-center">
+        <p className="display text-2xl font-bold">Rohith Katari</p>
+        <div className="mx-auto mt-5 h-0.5 w-48 overflow-hidden rounded bg-matrix/20"><div className="h-full w-full origin-left animate-[load_1.1s_ease-in-out_forwards] bg-matrix" /></div>
       </div>
     </div>
   )
@@ -43,14 +42,13 @@ function Portfolio() {
       <Navbar />
       <main id="main">
         <Hero ready={!loading} />
-        <ErrorBoundary label="Browse My Work"><Rows /></ErrorBoundary>
         <About />
-        <Experience />
-        <Journey />
-        <Lab />
+        <Skills />
         <ErrorBoundary label="Projects"><Projects /></ErrorBoundary>
         <ErrorBoundary label="GitHub"><GitHubSection /></ErrorBoundary>
+        <Experience />
         <Education />
+        <Certifications />
         <Contact />
       </main>
       <Footer />

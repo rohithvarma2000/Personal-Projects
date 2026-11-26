@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        void: '#050807',
-        panel: '#0A100D',
-        line: '#14211a',
-        matrix: { DEFAULT: '#00FF41', dim: '#00C853', deep: '#00692a' },
-        mute: '#8aa598',
+        void: '#0a0e1f',
+        panel: '#111738',
+        line: '#222a55',
+        matrix: { DEFAULT: '#8b5cf6', dim: '#6d3df0', deep: '#2a2178', soft: '#c4b5fd' },
+        mute: '#a4abd0',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
-      boxShadow: { neon: '0 0 28px -6px rgba(0,255,65,.45)' },
+      boxShadow: { neon: '0 10px 30px -10px rgba(109,61,240,.7)' },
     },
   },
   plugins: [],

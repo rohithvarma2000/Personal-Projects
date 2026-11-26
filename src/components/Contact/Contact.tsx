@@ -36,7 +36,7 @@ export function Contact() {
     else { setStatus('error'); setServerError(res.error ?? 'Something went wrong.') }
   }
 
-  const fieldErr = (k: keyof ContactInput) => errors[k] && <p id={`c-${k}-err`} className="mt-1.5 font-mono text-xs text-red-400">{errors[k]}</p>
+  const fieldErr = (k: keyof ContactInput) => errors[k] && <p id={`c-${k}-err`} className="mt-1.5 text-xs text-red-400">{errors[k]}</p>
   const aria = (k: keyof ContactInput) => ({ 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `c-${k}-err` : undefined })
 
   return (
@@ -47,11 +47,10 @@ export function Contact() {
           <p className="eyebrow mb-4">&gt;_ Contact</p>
           <h2 id="contact-title" className="display text-4xl sm:text-5xl md:text-6xl">Let&rsquo;s Connect. <span className="text-matrix">Let&rsquo;s Build.</span> Let&rsquo;s Innovate.</h2>
           <figure className="mt-8 flex items-center gap-4">
-            <img src="/images/executive.webp" srcSet="/images/executive-sm.webp 560w, /images/executive.webp 1000w" sizes="7rem" loading="lazy" width={112} height={140}
-              alt="Rohith Katari in a blazer, rendered as glowing green Matrix code" className="h-28 w-24 rounded-xl border border-matrix/30 object-cover object-top" />
+            <img src="/images/rohith.jpg" loading="lazy" width={96} height={112} alt="Portrait of Rohith Katari" className="h-28 w-24 rounded-xl border-2 border-matrix object-cover object-[center_12%]" />
             <figcaption><p className="font-semibold">{site.name}</p><p className="mt-1 flex items-center gap-1.5 text-sm text-mute"><MapPin className="h-4 w-4" aria-hidden="true" />{site.location}</p></figcaption>
           </figure>
-          <ul className="mt-6 space-y-2 font-mono text-sm">
+          <ul className="mt-6 space-y-2 text-sm">
             <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-matrix" aria-hidden="true" /><a className="break-all hover:text-matrix" href={`mailto:${site.email}`}>{site.email}</a></li>
             <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-matrix" aria-hidden="true" /><a className="hover:text-matrix" href={site.phoneHref}>{site.phone}</a></li>
           </ul>
@@ -77,11 +76,11 @@ export function Contact() {
               </div>
             ) : (
               <form onSubmit={onSubmit} noValidate className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div><label htmlFor="c-name" className="mb-1.5 block font-mono text-xs text-mute">Full Name *</label><input id="c-name" className="field" autoComplete="name" maxLength={L.name} value={form.name} onChange={set('name')} {...aria('name')} />{fieldErr('name')}</div>
-                <div><label htmlFor="c-email" className="mb-1.5 block font-mono text-xs text-mute">Email Address *</label><input id="c-email" type="email" className="field" autoComplete="email" maxLength={L.email} value={form.email} onChange={set('email')} {...aria('email')} />{fieldErr('email')}</div>
-                <div><label htmlFor="c-company" className="mb-1.5 block font-mono text-xs text-mute">Company / Organization</label><input id="c-company" className="field" autoComplete="organization" maxLength={L.company} value={form.company} onChange={set('company')} {...aria('company')} />{fieldErr('company')}</div>
-                <div><label htmlFor="c-subject" className="mb-1.5 block font-mono text-xs text-mute">Subject *</label><input id="c-subject" className="field" maxLength={L.subject} value={form.subject} onChange={set('subject')} {...aria('subject')} />{fieldErr('subject')}</div>
-                <div className="sm:col-span-2"><label htmlFor="c-message" className="mb-1.5 block font-mono text-xs text-mute">Message *</label><textarea id="c-message" rows={5} className="field resize-y" maxLength={L.message} value={form.message} onChange={set('message')} {...aria('message')} /><div className="flex justify-between">{fieldErr('message') || <span />}<span className="mt-1.5 font-mono text-[11px] text-mute">{form.message.length}/{L.message}</span></div></div>
+                <div><label htmlFor="c-name" className="mb-1.5 block text-xs text-mute">Full Name *</label><input id="c-name" className="field" autoComplete="name" maxLength={L.name} value={form.name} onChange={set('name')} {...aria('name')} />{fieldErr('name')}</div>
+                <div><label htmlFor="c-email" className="mb-1.5 block text-xs text-mute">Email Address *</label><input id="c-email" type="email" className="field" autoComplete="email" maxLength={L.email} value={form.email} onChange={set('email')} {...aria('email')} />{fieldErr('email')}</div>
+                <div><label htmlFor="c-company" className="mb-1.5 block text-xs text-mute">Company / Organization</label><input id="c-company" className="field" autoComplete="organization" maxLength={L.company} value={form.company} onChange={set('company')} {...aria('company')} />{fieldErr('company')}</div>
+                <div><label htmlFor="c-subject" className="mb-1.5 block text-xs text-mute">Subject *</label><input id="c-subject" className="field" maxLength={L.subject} value={form.subject} onChange={set('subject')} {...aria('subject')} />{fieldErr('subject')}</div>
+                <div className="sm:col-span-2"><label htmlFor="c-message" className="mb-1.5 block text-xs text-mute">Message *</label><textarea id="c-message" rows={5} className="field resize-y" maxLength={L.message} value={form.message} onChange={set('message')} {...aria('message')} /><div className="flex justify-between">{fieldErr('message') || <span />}<span className="mt-1.5 text-[11px] text-mute">{form.message.length}/{L.message}</span></div></div>
                 {/* Honeypot: hidden from people and assistive tech, bots fill it in. */}
                 <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true"><label htmlFor="c-website">Website</label><input id="c-website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></div>
                 <div className="sm:col-span-2">
